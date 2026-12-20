@@ -32,3 +32,6 @@ worker-configuration.d.ts
 .dev.vars*
 !.dev.vars.example
 !.env.example
+
+# Testing directory
+test/
