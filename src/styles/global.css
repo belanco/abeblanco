@@ -1,0 +1,32 @@
+@layer base, utils, components;
+
+@import '@webtui/css/base.css';
+
+/* Utils */
+@import '@webtui/css/utils/box.css';
+
+/* Components */
+@import '@webtui/css/components/button.css';
+@import '@webtui/css/components/typography.css';
+
+@import '@webtui/theme-gruvbox';
+@import '@webtui/plugin-nf';
+
+:root {
+  --font-family: Hack, Menlo, Monaco, monospace, "Symbols Nerd Font";
+}
+
+@layer base {
+  a:any-link {
+    color: var(--gb-dark-fg0);
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: var(--gb-aqua);
+  }
+
+  a:visited {
+    color: var(--gb-dark-fg0);
+  }
+}

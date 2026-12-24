@@ -16,6 +16,9 @@
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^15.0.0",
+		"@webtui/css": "^0.1.10",
+		"@webtui/plugin-nf": "^0.1.2",
+		"@webtui/theme-gruvbox": "^0.0.3",
 		"astro": "^7.5.2",
 		"cf": "^1.1.0"
 	},

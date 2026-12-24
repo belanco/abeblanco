@@ -1,0 +1,36 @@
+<header box-="square">
+  <nav aria-label="Main navigation">
+    <a href="/">Home</a>
+    <span>|</span>
+    <a href="/projects">Projects</a>
+    <span>|</span>
+    <a href="/music">Music</a>
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    --box-border-color: var(--gb-dark-fg0);
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+</style>
