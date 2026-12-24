@@ -1,26 +1,30 @@
 ---
-import Header from "../components/Header.astro"
+import Header from '../components/Header.astro'
 import '../styles/global.css'
 
 interface Props {
-  title: string;
-  }
+  title: string
+}
 
-const {title} = Astro.props;
+const { title } = Astro.props
 ---
 
 <html lang="en" data-webtui-theme="gruvbox-dark-medium">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<link rel='stylesheet' href='//cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack-subset.css'>
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="stylesheet"
+      href="//cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack-subset.css"
+    />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-	</head>
-	<body>
-		<Header />
+  </head>
+  <body>
+    <Header />
     <slot />
-	</body>
+  </body>
 </html>

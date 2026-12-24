@@ -13,7 +13,7 @@
 @import '@webtui/plugin-nf';
 
 :root {
-  --font-family: Hack, Menlo, Monaco, monospace, "Symbols Nerd Font";
+  --font-family: Hack, Menlo, Monaco, monospace, 'Symbols Nerd Font';
 }
 
 @layer base {
