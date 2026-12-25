@@ -4,17 +4,20 @@ import '../styles/global.css'
 
 interface Props {
   title: string
+  faviconDir?: string
 }
 
-const { title } = Astro.props
+const { title, faviconDir = '' } = Astro.props
+// Remove trailing slash if passed (e.g., "/favicons/blog/" -> "/favicons/blog")
+const base = faviconDir.replace(/\/$/, '')
 ---
 
 <html lang="en" data-webtui-theme="gruvbox-dark-medium">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" href={`${base}/favicon.ico`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link
       rel="stylesheet"
       href="//cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack-subset.css"
