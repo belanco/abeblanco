@@ -1,10 +1,22 @@
 <header box-="square">
   <nav aria-label="Main navigation">
-    <a href="/">Home</a>
+    <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>
+      Home
+    </a>
     <span>|</span>
-    <a href="/projects">Projects</a>
+    <a
+      href="/projects"
+      aria-current={Astro.url.pathname === '/projects' ? 'page' : undefined}
+    >
+      Projects
+    </a>
     <span>|</span>
-    <a href="/music">Music</a>
+    <a
+      href="/music"
+      aria-current={Astro.url.pathname === '/music' ? 'page' : undefined}
+    >
+      Music
+    </a>
   </nav>
 </header>
 
@@ -29,7 +41,16 @@
     gap: 2rem;
   }
 
-  a {
+  nav a {
     text-decoration: none;
+  }
+
+  nav a[aria-current='page'] {
+    color: var(--gb-aqua);
+    text-decoration: underline;
+  }
+
+  nav a:hover {
+    color: var(--gb-aqua);
   }
 </style>
