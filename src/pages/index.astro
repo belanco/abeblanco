@@ -3,5 +3,40 @@ import Layout from '../layouts/Layout.astro'
 ---
 
 <Layout title="Home">
-  <main></main>
+  <main>
+    <div id="ascii-container"></div>
+  </main>
+  <script>
+    import { textmode } from 'textmode.js'
+
+    const container = document.querySelector('#ascii-container')
+
+    if (!container) throw new Error('ASCII container not found')
+
+    const t = textmode.create({
+      width: window.innerWidth,
+      height: window.innerHeight,
+      fontSize: window.innerWidth < 700 ? 8 : 16,
+      frameRate: 60,
+    })
+
+    t.setup(async () => {})
+
+    t.draw(() => {
+      t.background(0, 0, 0, 0)
+
+      t.char('#')
+      t.charColor('#83a598')
+      t.cellColor(0, 0, 0, 0)
+      t.printAlign('center', 'middle')
+      t.print('Hello World', 0, 0)
+    })
+
+    t.windowResized(() => {
+      t.resizeCanvas(window.innerWidth, window.innerHeight)
+      const fontSize = window.innerWidth < 700 ? 8 : 16
+      t.fontSize(fontSize)
+      for (const layer of t.layers.all) layer.fontSize(fontSize)
+    })
+  </script>
 </Layout>

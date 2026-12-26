@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro'
 import '../styles/global.css'
+import { Font } from 'astro:assets'
 
 interface Props {
   title: string
@@ -18,10 +19,7 @@ const base = faviconDir.replace(/\/$/, '')
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     <link rel="icon" href={`${base}/favicon.ico`} />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
-    <link
-      rel="stylesheet"
-      href="//cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack-subset.css"
-    />
+    <Font cssVariable="--font-hack" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
