@@ -18,7 +18,10 @@ import Layout from '../layouts/Layout.astro'
       height: window.innerHeight,
       fontSize: window.innerWidth < 700 ? 8 : 16,
       frameRate: 60,
-      fontSource: '../assets/fonts/Hack/Hack-Regular.ttf',
+    })
+
+    t.setup(async () => {
+      console.log(t.font.characters)
     })
 
     t.draw(() => {
